@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1a0536">
+  <title>ShredFree</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <canvas id="game" aria-label="Downhill skiing game"></canvas>
+
+  <div class="hud">
+    <div class="col">
+      <div class="panel"><span>Distance</span><b id="hud-dist">0 m</b></div>
+      <div class="panel small"><span>Style</span><b id="hud-style">0</b></div>
+    </div>
+    <div class="col right">
+      <div class="panel"><span>Speed</span><b id="hud-speed">0.0 m/s</b></div>
+      <div class="panel small"><span>High score</span><b id="hud-best">0</b></div>
+      <div class="tools">
+        <button class="pill" id="btn-pause" type="button">Pause</button>
+        <button class="pill" id="btn-mute" type="button" aria-pressed="false">Sound on</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="banner" aria-live="polite"></div>
+
+  <div class="touch">
+    <button class="tbtn" id="btn-tuck" type="button">TUCK</button>
+    <button class="tbtn jump" id="btn-jump" type="button">JUMP</button>
+  </div>
+
+  <section class="overlay start" id="ov-start">
+    <p class="eyebrow">Downhill &nbsp;/&nbsp; Yeti &nbsp;/&nbsp; No brakes</p>
+    <h1 class="logo">SHRED<span>FREE</span></h1>
+    <p class="tag">Outrun the Yeti. Don&rsquo;t hit the trees.</p>
+    <ul class="keys desktop-only">
+      <li><kbd>A</kbd><kbd>D</kbd> Steer</li>
+      <li><kbd>S</kbd> Tuck / flip</li>
+      <li><kbd>Space</kbd> Jump</li>
+      <li><kbd>P</kbd> Pause</li>
+      <li><kbd>Mouse</kbd> Follow + click</li>
+    </ul>
+    <p class="tag touch-only">Drag to steer &middot; hold TUCK for speed &middot; tap JUMP</p>
+    <button class="cta" id="btn-start" type="button">Drop in</button>
+  </section>
+
+  <section class="overlay dim" id="ov-pause" hidden>
+    <h2 class="logo small">PAUSED</h2>
+    <div class="row">
+      <button class="cta" id="btn-resume" type="button">Resume</button>
+      <button class="pill big" id="btn-end" type="button">End run</button>
+    </div>
+  </section>
+
+  <section class="overlay dim" id="ov-over" hidden>
+    <h2 class="logo small" id="over-title">WIPEOUT</h2>
+    <p class="tag" id="over-stats"></p>
+    <button class="cta" id="btn-again" type="button">Play again</button>
+  </section>
+</main>
+<script src="audio.js"></script>
+<script src="player.js"></script>
+<script src="obstacles.js"></script>
+<script src="yeti.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
