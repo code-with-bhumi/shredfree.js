@@ -21,6 +21,7 @@
       <div class="panel small"><span>High score</span><b id="hud-best">0</b></div>
       <div class="tools">
         <button class="pill" id="btn-pause" type="button">Pause</button>
+        <button class="pill" id="btn-exit-top" type="button">Exit</button>
         <button class="pill" id="btn-mute" type="button" aria-pressed="false">Sound on</button>
       </div>
     </div>
@@ -53,13 +54,15 @@
     <div class="row">
       <button class="cta" id="btn-resume" type="button">Resume</button>
       <button class="pill big" id="btn-end" type="button">End run</button>
+      <button class="pill big" id="btn-exit" type="button">Exit to menu</button>
     </div>
   </section>
 
   <section class="overlay dim" id="ov-over" hidden>
     <h2 class="logo small" id="over-title">WIPEOUT</h2>
     <p class="tag" id="over-stats"></p>
-    <button class="cta" id="btn-again" type="button">Play again</button>
+    <div class="row"><button class="cta" id="btn-again" type="button">Play again</button>
+      <button class="pill big" id="btn-exit2" type="button">Exit</button></div>
   </section>
 </main>
 <script src="audio.js"></script>

@@ -43,6 +43,12 @@ function togglePause() {
   if (state === 'play') { state = 'paused'; show('ov-pause', true); }
   else if (state === 'paused') { state = 'play'; show('ov-pause', false); }
 }
+/** Exit: leave the current run and return to the start menu. */
+function exitToMenu() {
+  state = 'menu';
+  show('ov-pause', false); show('ov-over', false); show('ov-start', true);
+  player.reset(); world.reset(); yeti.reset(); camX = 0; camY = -H * 0.3;
+}
 function gameOver(eaten) {
   state = 'over';
   const d = Math.floor(player.y / PX_PER_M), total = d + player.style, record = total > best;
@@ -85,6 +91,7 @@ holdButton('btn-tuck', 'KeyS');
 $('btn-jump').addEventListener('pointerdown', e => { e.preventDefault(); jumpQ = true; sfx.init(); });
 $('btn-start').onclick = startGame;
 $('btn-again').onclick = startGame;
+['btn-exit-top', 'btn-exit', 'btn-exit2'].forEach(id => { $(id).onclick = exitToMenu; });
 $('btn-resume').onclick = togglePause;
 $('btn-end').onclick = () => gameOver(false);
 $('btn-pause').onclick = e => { togglePause(); e.currentTarget.blur(); };
